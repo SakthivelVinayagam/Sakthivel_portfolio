@@ -168,6 +168,85 @@ h1{font-size:clamp(42px,7vw,84px);line-height:1;letter-spacing:-.035em;margin-bo
 .fb-strip{position:relative;padding:22px 24px;border-top:1px solid var(--line)}
 .fb-strip p{margin-bottom:0}
 .fb-strip .chips{margin-top:14px}
+.pj-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ts-links{border-top:1px solid var(--line);padding:18px 30px 24px}.ts-links .pj-links{margin-top:0}
+.pl{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.03);color:#dfe5f5;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  transition:transform .25s,box-shadow .3s,color .25s,background .3s,border-color .3s}
+.pl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.pl:hover,.pl:focus-visible{color:#fff;border-color:transparent;transform:translateY(-2px);outline:none;
+  background:linear-gradient(#0b1026,#0b1026) padding-box,var(--grad) border-box;box-shadow:0 12px 30px -12px rgba(129,140,248,.8)}
+.pl:hover svg{transform:translate(2px,-2px)}
+.pl.pri{border-color:transparent;background:linear-gradient(#0d1430,#0d1430) padding-box,var(--grad) border-box;color:#fff}
+.pl.pri:hover{background:var(--grad) padding-box,var(--grad) border-box;color:#06101f}
+/* ---------- project detail view ---------- */
+#pd{display:none;padding:100px 0 40px;position:relative;z-index:1}
+body.pd-on #pd{display:block}
+body.pd-on>header,body.pd-on>section{display:none}
+.pd-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.pd-crumb{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.pd-crumb b{color:var(--ac);font-weight:600}
+.pd-back{position:relative;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;border:1px solid transparent;cursor:pointer;
+  background:linear-gradient(#0d1430,#0d1430) padding-box,var(--grad) border-box;color:#fff;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s,box-shadow .3s}
+.pd-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.pd-back:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(129,140,248,.8)}
+.pd-back:hover svg{transform:translateX(-3px)}
+.pd-hero{position:relative;overflow:hidden;padding:0;border-radius:26px;background:radial-gradient(ellipse at 30% 110%,#1b1f4a 0%,#0a0f22 55%,#060915 100%)}
+.pd-hero canvas{display:block;width:100%;height:300px}
+.pd-hero .ts-stars{position:absolute;inset:0;pointer-events:none}
+.pd-head{position:relative;padding:30px 34px 32px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:end}
+.pd-head .tag{color:var(--ac)}
+.pd-head h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 14px}
+.pd-head p{color:var(--mu);font-size:15.5px;max-width:620px}
+.pd-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pd-stat{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.pd-stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(120deg,var(--ac),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.pd-stat span{font-size:12.5px;color:var(--mu)}
+.pd-sec{margin-top:26px}
+.pd-sec>h3{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:0 0 14px 4px}
+.pd-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pd-box{padding:26px 28px;border-radius:22px}
+.pd-box h4{font-size:18px;margin-bottom:10px}
+.pd-box p{color:var(--mu);font-size:14.5px;margin-bottom:12px}
+.pd-list{list-style:none;display:grid;gap:10px}
+.pd-list li{position:relative;padding-left:20px;font-size:14.5px;color:#d3d9ea}
+.pd-list li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.pd-steps{list-style:none;counter-reset:st;position:relative;display:grid;gap:14px}
+.pd-steps:before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--c1),var(--c2),var(--c3));opacity:.5}
+.pd-steps li{counter-increment:st;position:relative;padding:4px 0 4px 54px;font-size:14.5px;color:#d3d9ea;min-height:36px;display:flex;align-items:center}
+.pd-steps li:before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font:700 11.5px ui-monospace,Consolas,monospace;color:#fff;background:#0b1026;border:1.5px solid var(--ac);box-shadow:0 0 16px -4px var(--ac)}
+.pd-viz{padding:26px 28px;border-radius:22px}
+.pd-viz .vh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.pd-viz .vh h4{font-size:18px}.pd-viz .vh small{font:11px ui-monospace,Consolas,monospace;color:var(--mu);letter-spacing:.08em;text-transform:uppercase}
+.pd-viz svg{display:block;width:100%;height:auto}
+.vz-note{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:13.5px;color:#cfd6ea;min-height:48px}
+.vz-note b{color:var(--ac)}
+.vz-node{cursor:pointer}
+.vz-node rect{transition:stroke .25s,fill .25s,filter .25s}
+.vz-node:hover rect,.vz-node.on rect{stroke:var(--ac);fill:rgba(255,255,255,.08);filter:drop-shadow(0 0 10px var(--ac))}
+.vz-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.vz-tab{font-family:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mu);font-size:12.5px;font-weight:600;cursor:pointer;transition:.25s}
+.vz-tab:hover{color:#fff}.vz-tab.on{color:#06101f;background:var(--ac);border-color:transparent;box-shadow:0 8px 24px -8px var(--ac)}
+.vz-ctl{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pd-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pd-ach .card{padding:20px 22px;border-radius:18px;display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:#d3d9ea}
+.pd-ach .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);border:1px solid color-mix(in srgb,var(--ac) 50%,transparent)}
+.pd-ach .ic svg{width:16px;height:16px;fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pd-tech{display:flex;flex-wrap:wrap;gap:10px}
+.pd-tech span{padding:9px 15px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13.5px;color:#dfe5f5;transition:.25s}
+.pd-tech span:hover{border-color:var(--ac);color:#fff;transform:translateY(-2px)}
+.pd-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:34px;flex-wrap:wrap}
+.pd-next{display:flex;gap:12px;flex-wrap:wrap}
+.pd-next a{padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);min-width:220px;transition:.25s}
+.pd-next a small{display:block;font:600 10.5px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+.pd-next a b{font-size:14.5px}
+.pd-next a:hover{border-color:var(--c2);transform:translateY(-2px)}
+#pd .anim{animation:pdIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes pdIn{from{opacity:0;transform:translateY(22px)}}
+.ring-bg{stroke:rgba(255,255,255,.08)}
+.ring-fg{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:900px){.pd-head,.pd-2{grid-template-columns:1fr}.pd-hero canvas{height:220px}.pd-head{padding:24px}}
 .pj:before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(129,140,248,.14),transparent 45%);opacity:0;transition:.4s;pointer-events:none}
 .pj:hover:before{opacity:1}.pj:hover{transform:translateY(-6px)}
 .pj .tag{font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--c3);text-transform:uppercase;margin-bottom:10px}
@@ -208,6 +287,7 @@ footer{padding:50px 0 40px;text-align:center;color:var(--mu);font-size:13px}
   <a href="#top" class="on">Home</a><a href="#impact">Impact</a><a href="#journey">Journey</a>
   <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#creds">Credentials</a><a href="#contact">Contact</a>
 </nav>
+<main id="pd" aria-live="polite"></main>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
@@ -289,16 +369,17 @@ footer{padding:50px 0 40px;text-align:center;color:var(--mu);font-size:13px}
         <div><div class="ts-big" style="color:#22d3ee"><span data-c="75.4" data-d="1" data-s="%">0</span></div><div class="ts-cap">Classification accuracy (approx.)</div><div class="ts-bar"><i style="background:linear-gradient(90deg,#22d3ee,#818cf8)" data-w="75.4"></i></div></div>
         <div><div class="ts-big" style="color:#f472b6"><span data-c="0.81" data-d="2">0</span></div><div class="ts-cap">F1-score · high-risk category</div><div class="ts-bar"><i style="background:linear-gradient(90deg,#818cf8,#f472b6)" data-w="81"></i></div></div>
       </div>
+      <div class="ts-links"><div class="pj-links"><a class="pl pri" href="#project/mental-health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>View project</a><a class="pl" href="https://sakthivelvinayagam.github.io/docs/dissertation_case_study.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Case study (PDF)</a><a class="pl" href="https://github.com/SakthivelVinayagam/mental-health-signal-detection-nlp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></div></div>
     </article>
 
     <article class="card pj rv fb" data-k="bi"><div class="ts-stars"></div><div class="fb-labs"><span>Sources</span><span>Star schema</span><span>KPIs</span></div><canvas data-scene="bi"></canvas>
-      <div class="fb-strip"><div class="tag">Power BI</div><h3>Business Insights 360</h3><p>Finance, sales, marketing and supply-chain performance in interactive reports, built on a star-schema model with DAX measures.</p><div class="chips"><span class="chip">Star Schema</span><span class="chip">DAX</span><span class="chip">KPI monitoring</span></div></div></article>
+      <div class="fb-strip"><div class="tag">Power BI</div><h3>Business Insights 360</h3><p>Finance, sales, marketing and supply-chain performance in interactive reports, built on a star-schema model with DAX measures.</p><div class="chips"><span class="chip">Star Schema</span><span class="chip">DAX</span><span class="chip">KPI monitoring</span></div><div class="pj-links"><a class="pl pri" href="#project/business-insights-360"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>View project</a><a class="pl" href="https://app.powerbi.com/view?r=eyJrIjoiNDEyNTI0Y2UtNTVhMC00ZWEyLTliMzQtMzllNjY3NmQ2N2ZjIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>View dashboard</a><a class="pl" href="https://github.com/SakthivelVinayagam/powerbi-business-insights-360-dashboard" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></div></div></article>
 
     <article class="card pj rv fb" data-k="r"><div class="ts-stars"></div><div class="fb-labs"><span>Weather</span><span>Correlation</span><span>Hotspots</span></div><canvas data-scene="geo"></canvas>
-      <div class="fb-strip"><div class="tag">R · ggplot2 · Plotly · Leaflet</div><h3>Weather–Crime Trend Analysis</h3><p>Correlations, seasonal patterns, geographic trends and crime hotspots across weather and crime datasets.</p><div class="chips"><span class="chip">Correlation</span><span class="chip">Seasonality</span><span class="chip">Hotspots</span></div></div></article>
+      <div class="fb-strip"><div class="tag">R · ggplot2 · Plotly · Leaflet</div><h3>Weather–Crime Trend Analysis</h3><p>Correlations, seasonal patterns, geographic trends and crime hotspots across weather and crime datasets.</p><div class="chips"><span class="chip">Correlation</span><span class="chip">Seasonality</span><span class="chip">Hotspots</span></div><div class="pj-links"><a class="pl pri" href="#project/weather-crime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>View project</a><a class="pl" href="https://sakthivelvinayagam.github.io/docs/weather_crime_report.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-5 4 5 4M15 8l5 4-5 4"/></svg>Analysis (HTML)</a><a class="pl" href="https://github.com/SakthivelVinayagam/weather-crime-trends-colchester" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></div></div></article>
 
     <article class="card pj wide rv fb" data-k="ml"><div class="ts-stars"></div><div class="fb-labs"><span>Features</span><span>Regression</span><span>Predicted returns</span></div><canvas data-scene="stk"></canvas>
-      <div class="fb-strip"><div class="tag">Python · Scikit-learn</div><h3>Stock Market Return Prediction</h3><p>Regression models with feature engineering to predict stock-market returns, evaluated for model performance.</p><div class="chips"><span class="chip">Regression</span><span class="chip">Feature Engineering</span><span class="chip">Model evaluation</span></div></div></article>
+      <div class="fb-strip"><div class="tag">Python · Scikit-learn</div><h3>Stock Market Return Prediction</h3><p>Regression models with feature engineering to predict stock-market returns, evaluated for model performance.</p><div class="chips"><span class="chip">Regression</span><span class="chip">Feature Engineering</span><span class="chip">Model evaluation</span></div><div class="pj-links"><a class="pl pri" href="#project/stock-prediction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>View project</a><a class="pl" href="https://sakthivelvinayagam.github.io/docs/stock_prediction_report.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Case study (PDF)</a><a class="pl" href="https://github.com/SakthivelVinayagam/stock-return-prediction-ml" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></div></div></article>
   </div>
 </div></section>
 
@@ -495,6 +576,18 @@ const dot=(x,px,py,r,col,b=10)=>{x.fillStyle=col;x.shadowColor=col;x.shadowBlur=
 
 /* ---------- scenes ---------- */
 const SCENES={
+ nlp(x,W,H,s){ // words -> DistilBERT -> Low / Medium / High
+  s.P??=[];const cx=W*.5,cy=H/2,wd=['feel','alone','tired','sleep','help','anxious','okay','hope','lost','again','better','stress','friends','tonight'];
+  if(s.t%8===0)s.P.push({x:-30,y:FR(.15,.85)*H,w:wd[Math.floor(FR(0,wd.length))],v:FR(1.4,2.4),st:0});
+  const outs=[['Low',W*.84,cy-72,'#22d3ee'],['Medium',W*.84,cy,'#818cf8'],['High',W*.84,cy+72,'#f472b6']],pr=34+4*Math.sin(s.t*.06);
+  glow(x,cx,cy,pr*3,'rgba(129,140,248,0.45)');x.strokeStyle='rgba(129,140,248,.6)';x.lineWidth=1.4;
+  for(let k=0;k<3;k++){x.beginPath();x.ellipse(cx,cy,pr*1.5,pr*.5,s.t*.01+k*1.05,0,7);x.stroke()}
+  dot(x,cx,cy,pr,'#c7d2fe',30);x.fillStyle='#06101f';x.font='800 12px Inter,system-ui';x.textAlign='center';x.fillText('DistilBERT',cx,cy+4);
+  outs.forEach(([n,ox,oy,c])=>{glow(x,ox,oy,30,c);dot(x,ox,oy,7,c,16);x.fillStyle=c;x.font='700 12px Inter,system-ui';x.textAlign='left';x.fillText(n,ox+16,oy+4)});
+  s.P.forEach(p=>{if(p.st===0){p.x+=p.v;p.y+=(cy-p.y)*Math.max(0,p.x-(cx-260))/9000;if(p.x>cx-pr){p.st=1;const o=outs[Math.floor(FR(0,3))];p.tx=o[1];p.ty=o[2];p.c=o[3];p.x=cx+pr;p.y=cy}
+    x.globalAlpha=Math.min(1,(p.x+30)/120);x.fillStyle='#cfe9ff';x.font='12px ui-monospace,Consolas,monospace';x.textAlign='center';x.fillText(p.w,p.x,p.y);x.globalAlpha=1}
+   else{p.x+=(p.tx-p.x)*.05;p.y+=(p.ty-p.y)*.05;dot(x,p.x,p.y,3,p.c,12);if(Math.abs(p.tx-p.x)<3)p.dead=1}});
+  s.P=s.P.filter(p=>!p.dead)},
  bi(x,W,H,s){ // 4 sources -> hub -> 3 KPI tiles
   s.P??=[];s.k??=[0,0,0];const src=[['Finance','#22d3ee'],['Sales','#818cf8'],['Marketing','#f472b6'],['Supply chain','#fbbf24']],hx=W/2,hy=H/2+12;
   src.forEach(([n,c],i)=>{const y=50+i*(H-70)/3;glow(x,46,y,22,c);dot(x,46,y,5,c);x.fillStyle='#cfd6ea';x.font='11px Inter,system-ui';x.textAlign='left';x.fillText(n,60,y+4);
@@ -532,10 +625,214 @@ const SCENES={
   s.P.forEach(p=>{p.x+=(p.tx-p.x)*.04;p.y+=(p.ty-p.y)*.04;if(Math.hypot(p.tx-p.x,p.ty-p.y)<4)p.dead=1;dot(x,p.x,p.y,2,'#fbbf24',8)});s.P=s.P.filter(p=>!p.dead)}
 };
 document.querySelectorAll('.pj.fb .ts-stars').forEach(st=>{for(let i=0;i<45;i++){const e=document.createElement('i');e.style.cssText=`left:${FR(0,100)}%;top:${FR(0,100)}%;--d:${FR(2,6)}s;opacity:${FR(.2,.8)};transform:scale(${FR(.4,1.2)})`;st.appendChild(e)}});
-document.querySelectorAll('canvas[data-scene]').forEach(c=>{const x=c.getContext('2d'),dpr=devicePixelRatio||1,s={t:0},fn=SCENES[c.dataset.scene];let W=0,H=0,run=false;
+const attach=(c,name)=>{const x=c.getContext('2d'),dpr=devicePixelRatio||1,s={t:0},fn=SCENES[name||c.dataset.scene];let W=0,H=0,run=false;
  const fit=()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};new ResizeObserver(fit).observe(c);
- const loop=()=>{if(!run)return;s.t++;x.clearRect(0,0,W,H);fn(x,W,H,s);requestAnimationFrame(loop)};
- new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;fit();requestAnimationFrame(loop)}else if(!v)run=false}).observe(c)});
+ const loop=()=>{if(!run||!c.isConnected){run=false;return}s.t++;x.clearRect(0,0,W,H);fn(x,W,H,s);requestAnimationFrame(loop)};
+ new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run){run=true;fit();requestAnimationFrame(loop)}else if(!v)run=false}).observe(c)};
+window.attachScene=attach;document.querySelectorAll('canvas[data-scene]').forEach(c=>attach(c));
+})();
+
+/* ---------- project detail pages (#project/<slug>) ---------- */
+(function(){
+const ICO={
+ back:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',
+ pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ html:'<path d="m9 8-5 4 5 4M15 8l5 4-5 4"/>',
+ dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ gh:'<path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'
+};
+const svgI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const ext=(k,l,u)=>`<a class="pl" href="${u}" target="_blank" rel="noopener noreferrer">${svgI(k)}${l}</a>`;
+
+/* ----- visualisations ----- */
+function flowViz(id,title,nodes,accentLast){ // clickable horizontal pipeline
+ const n=nodes.length,w=1000,bw=Math.min(150,(w-20-(n-1)*28)/n),gap=(w-20-n*bw)/(n-1),y=40,bh=78;
+ let g=`<svg viewBox="0 0 ${w} 160" id="${id}">`;
+ nodes.forEach((nd,i)=>{const x=10+i*(bw+gap);
+  if(i<n-1){const x1=x+bw+4,x2=x+bw+gap-4,d=`M${x1} ${y+bh/2} L${x2} ${y+bh/2}`;g+=`<path d="${d}" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1s" repeatCount="indefinite"/></path><circle r="3.5" fill="var(--ac)"><animateMotion dur="1.4s" begin="${i*.25}s" repeatCount="indefinite" path="${d}"/></circle>`}
+  const last=accentLast&&i===n-1,lines=nd[0].split('\n');
+  g+=`<g class="vz-node${i===0?' on':''}" data-i="${i}" tabindex="0"><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="16" fill="#0a0f22"/><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="16" fill="${last?'rgba(244,114,182,.1)':'rgba(255,255,255,.04)'}" stroke="${last?'#f472b6':'rgba(255,255,255,.18)'}" stroke-width="1.5"/>
+   <text x="${x+bw/2}" y="${y+bh/2+5-(lines.length-1)*8}" text-anchor="middle" font-size="14.5" font-weight="700" fill="#e8ecf6">${lines.map((l,k)=>`<tspan x="${x+bw/2}" dy="${k?17:0}">${l}</tspan>`).join('')}</text>
+   <text x="${x+bw/2}" y="${y-12}" text-anchor="middle" font-size="11" fill="#8b95b0" font-family="ui-monospace,Consolas,monospace">${String(i+1).padStart(2,'0')}</text></g>`});
+ g+='</svg>';
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>${title}</h4><small>click a stage</small></div>${g}<div class="vz-note" id="${id}N"></div></div>`,
+  init(){const sv=$('#'+id),note=$('#'+id+'N'),nodes2=$$('.vz-node',sv);const pick=i=>{nodes2.forEach((e,k)=>e.classList.toggle('on',k===i));note.innerHTML=`<b>${nodes[i][0].replace('\n',' ')}</b> — ${nodes[i][1]}`};
+   nodes2.forEach((e,i)=>{e.addEventListener('click',()=>pick(i));e.addEventListener('mouseenter',()=>pick(i));e.addEventListener('keydown',ev=>{if(ev.key==='Enter')pick(i)})});pick(0)}};
+}
+function ringsViz(){
+ const C=2*Math.PI*78,R=[['75.4%','Classification accuracy (approx.)',75.4,'#22d3ee'],['0.81','F1-score · high-risk category',81,'#f472b6']];
+ let g='<svg viewBox="0 0 520 240" id="vzR" style="max-width:640px;margin:0 auto"><defs><filter id="rgGf"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ R.forEach(([v,l,p,c],i)=>{const cx=130+i*260;g+=`<circle class="ring-bg" cx="${cx}" cy="105" r="78" fill="none" stroke-width="14"/>
+  <circle class="ring-fg" data-p="${p}" cx="${cx}" cy="105" r="78" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 ${cx} 105)" filter="url(#rgGf)"/>
+  <text x="${cx}" y="116" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">${v}</text><text x="${cx}" y="220" text-anchor="middle" font-size="13" fill="#8b95b0">${l}</text>`});
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>Model performance</h4><small>from the résumé</small></div>${g}</svg></div>`,
+  init(){setTimeout(()=>$$('#vzR .ring-fg').forEach(r=>r.style.strokeDashoffset=C*(1-r.dataset.p/100)),250)}};
+}
+function starViz(){
+ const N={Sales:[420,170,'fact','Fact table behind Net Sales, Gross Margin % and Net Profit %.'],Forecast:[580,170,'fact','Fact table of forecast vs actual demand, behind Forecast Accuracy.'],
+  Customer:[150,60,'dim','Dimension for customer performance: top and bottom contributors.'],Product:[850,60,'dim','Dimension for product and category profitability.'],
+  Region:[150,290,'dim','Dimension for comparing regional performance and growth.'],Date:[850,290,'dim','Dimension that powers time intelligence in the DAX measures.']};
+ const facts=['Sales','Forecast'],dims=['Customer','Product','Region','Date'];
+ let g='<svg viewBox="0 0 1000 360" id="vzS">';
+ dims.forEach(d=>facts.forEach(f=>{const [x1,y1]=N[d],[x2,y2]=N[f];g+=`<path class="sl" data-a="${d}" data-b="${f}" d="M${x1} ${y1} L${x2} ${y2}" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-dasharray="5 6"><animate attributeName="stroke-dashoffset" from="0" to="-22" dur="1.4s" repeatCount="indefinite"/></path>`}));
+ Object.entries(N).forEach(([k,[x,y,t]])=>{const fact=t==='fact',w=fact?130:150,h=fact?64:56;
+  g+=`<g class="vz-node" data-k="${k}" tabindex="0"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="14" fill="#0a0f22"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="14" fill="${fact?'rgba(251,191,36,.1)':'rgba(255,255,255,.04)'}" stroke="${fact?'#fbbf24':'rgba(255,255,255,.2)'}" stroke-width="1.5"/>
+   <text x="${x}" y="${y-4}" text-anchor="middle" font-size="15" font-weight="700" fill="#e8ecf6">${k}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="10.5" fill="${fact?'#fbbf24':'#8b95b0'}" font-family="ui-monospace,Consolas,monospace">${fact?'FACT':'DIMENSION'}</text></g>`});
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>Star-schema data model</h4><small>hover a table</small></div>${g}</svg><div class="vz-note" id="vzSN"></div></div>`,
+  init(){const sv=$('#vzS'),note=$('#vzSN');const pick=k=>{$$('.vz-node',sv).forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+    $$('.sl',sv).forEach(l=>{const on=l.dataset.a===k||l.dataset.b===k;l.setAttribute('stroke',on?'#fbbf24':'rgba(255,255,255,.16)');l.setAttribute('stroke-width',on?2.4:1.6)});note.innerHTML=`<b>${k}</b> — ${N[k][3]}`};
+   $$('.vz-node',sv).forEach(e=>{e.addEventListener('mouseenter',()=>pick(e.dataset.k));e.addEventListener('click',()=>pick(e.dataset.k))});pick('Sales')}};
+}
+function viewsViz(){
+ const V=[['Home','Central navigation hub for the report.',['Finance','Sales','Marketing','Supply chain','Executive']],
+  ['Finance','P&L analysis, revenue trends and cost breakdown.',['P&L','Revenue trend','Cost breakdown']],
+  ['Sales','Customer and product performance with profitability insights.',['Customers','Products','Profitability']],
+  ['Marketing','Segment-level performance, revenue contribution and growth opportunities.',['Segments','Contribution','Growth']],
+  ['Supply chain','Forecast accuracy, net error trends and inventory-risk monitoring.',['Forecast accuracy','Net error','Inventory risk']],
+  ['Executive','High-level KPIs for decision-makers.',['Net Sales','Gross Margin %','Net Profit %','Forecast Accuracy']]];
+ const mock=v=>{const tiles=v[2],tw=(960-(tiles.length-1)*14)/tiles.length;let g='<svg viewBox="0 0 1000 250">';
+  tiles.forEach((t,i)=>{const x=20+i*(tw+14);g+=`<rect x="${x}" y="10" width="${tw}" height="62" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/><text x="${x+16}" y="36" font-size="12.5" fill="#8b95b0">${t}</text><rect x="${x+16}" y="48" width="${tw*.45}" height="9" rx="4.5" fill="var(--ac)" opacity=".7"><animate attributeName="width" from="0" to="${tw*.45}" dur=".8s"/></rect>`});
+  for(let i=0;i<14;i++){const h=40+((i*37+v[0].length*13)%90);g+=`<rect x="${40+i*44}" y="${232-h}" width="28" height="${h}" rx="6" fill="url(#vg)" opacity=".85"><animate attributeName="height" from="0" to="${h}" dur=".7s" begin="${i*.03}s" fill="freeze"/><animate attributeName="y" from="232" to="${232-h}" dur=".7s" begin="${i*.03}s" fill="freeze"/></rect>`}
+  let d='';for(let i=0;i<=10;i++){d+=(i?'L':'M')+(680+i*30)+' '+(200-Math.sin(i*.7+v[0].length)*40-i*6)}
+  g+=`<path d="${d}" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round" stroke-dasharray="500" stroke-dashoffset="500"><animate attributeName="stroke-dashoffset" from="500" to="0" dur="1.2s" fill="freeze"/></path>`;
+  return g+'<defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg>'};
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>Dashboard views</h4><small>illustrative layout · no data values</small></div><div class="vz-tabs" id="vzVT">${V.map((v,i)=>`<button class="vz-tab" data-i="${i}">${v[0]}</button>`).join('')}</div><div id="vzVM"></div><div class="vz-note" id="vzVN"></div></div>`,
+  init(){const pick=i=>{$$('#vzVT .vz-tab').forEach((b,k)=>b.classList.toggle('on',k===i));$('#vzVM').innerHTML=mock(V[i]);$('#vzVN').innerHTML=`<b>${V[i][0]} view</b> — ${V[i][1]}`};
+   $$('#vzVT .vz-tab').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(5)}};
+}
+function seasonViz(){
+ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],cx=200,cy=200;
+ let g=`<svg viewBox="0 0 400 400" id="vzSe" style="max-width:420px;margin:0 auto">`;
+ [60,100,140].forEach(r=>g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.07)"/>`);
+ M.forEach((m,i)=>{const a=(i/12)*Math.PI*2-Math.PI/2+Math.PI/12,v=.3+.65*(.5+.5*Math.cos((i-6)/12*Math.PI*2)),r0=48,r1=r0+v*110,warm=i>=4&&i<=8;
+  const p=(r,o)=>[cx+r*Math.cos(a+o),cy+r*Math.sin(a+o)],o=.2;const [a1,b1]=p(r0,-o),[a2,b2]=p(r1,-o),[a3,b3]=p(r1,o),[a4,b4]=p(r0,o);
+  g+=`<path class="sb" style="animation-delay:${i*.06}s" d="M${a1} ${b1} L${a2} ${b2} A${r1} ${r1} 0 0 1 ${a3} ${b3} L${a4} ${b4} A${r0} ${r0} 0 0 0 ${a1} ${b1}Z" fill="${warm?'#f472b6':'#818cf8'}" fill-opacity="${warm?.85:.5}"/>`;
+  const [tx,ty]=p(178,0);g+=`<text x="${tx}" y="${ty+4}" text-anchor="middle" font-size="11.5" fill="${warm?'#f9a8d4':'#8b95b0'}" font-family="ui-monospace,Consolas,monospace">${m}</text>`});
+ g+=`<circle cx="${cx}" cy="${cy}" r="40" fill="#0a0f22" stroke="rgba(255,255,255,.1)"/><text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="11" fill="#e8ecf6" font-weight="700">Anti-social</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="11" fill="#e8ecf6" font-weight="700">behaviour</text></svg>`;
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>Seasonal pattern</h4><small>illustrative shape · not actual values</small></div><style>#vzSe .sb{transform-origin:200px 200px;animation:sbIn .8s cubic-bezier(.2,.7,.2,1) backwards}@keyframes sbIn{from{transform:scale(.3);opacity:0}}</style>${g}<div class="vz-note"><b>Finding</b> — clear seasonal fluctuation in some categories: anti-social behaviour was higher in warmer months (highlighted). Weather showed only weak-to-moderate associations with some crime types, so the analysis is exploratory, not causal.</div></div>`};
+}
+function methodsViz(){
+ const T=[['Temporal','Monthly time series per crime type, STL seasonal decomposition and rolling means.'],['Spatial','Choropleths and hotspot dots in Leaflet; hotspots stayed spatially persistent with month-to-month intensity shifts.'],
+  ['Interactive','Plotly tooltips and category filters, plus animated faceted charts contrasting winter and summer.'],['Statistics','Spearman correlation matrices and lag checks between monthly weather summaries and crime totals.']];
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>Analysis toolkit</h4><small>pick a lens</small></div><div class="vz-tabs" id="vzMT">${T.map((t,i)=>`<button class="vz-tab" data-i="${i}">${t[0]}</button>`).join('')}</div><canvas id="vzMC" style="display:block;width:100%;height:220px;border-radius:14px;background:rgba(255,255,255,.02)"></canvas><div class="vz-note" id="vzMN"></div></div>`,
+  init(){const c=$('#vzMC');let mode=0;const pick=i=>{mode=i;$$('#vzMT .vz-tab').forEach((b,k)=>b.classList.toggle('on',k===i));$('#vzMN').innerHTML=`<b>${T[i][0]}</b> — ${T[i][1]}`};
+   $$('#vzMT .vz-tab').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0);
+   const x=c.getContext('2d'),dpr=devicePixelRatio||1;let t=0;const spots=[[.25,.55],[.6,.35],[.72,.68],[.42,.3]];
+   (function f(){if(!c.isConnected)return;const W=c.clientWidth,H=c.clientHeight;if(c.width!==W*dpr){c.width=W*dpr;c.height=H*dpr}x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);t++;
+    x.strokeStyle='rgba(255,255,255,.07)';for(let i=1;i<10;i++){x.beginPath();x.moveTo(i*W/10,0);x.lineTo(i*W/10,H);x.stroke()}for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,i*H/5);x.lineTo(W,i*H/5);x.stroke()}
+    if(mode===0){x.lineWidth=2.5;[['#818cf8',0],['#f472b6',1.3]].forEach(([col,ph])=>{x.strokeStyle=col;x.beginPath();for(let i=0;i<=60;i++){const px=20+i*(W-40)/60,py=H/2+Math.sin(i/60*Math.PI*4+ph)*H*.22+Math.sin(i*.9+t*.02)*6;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});
+     x.strokeStyle='rgba(255,255,255,.5)';x.setLineDash([6,6]);x.beginPath();for(let i=0;i<=60;i++){const px=20+i*(W-40)/60,py=H/2+Math.sin(i/60*Math.PI*4+.6)*H*.18;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([])}
+    else if(mode===1){spots.forEach(([a,b],i)=>{const px=a*W,py=b*H,ph=((t*.012)+i*.25)%1;x.strokeStyle='#f472b6';x.globalAlpha=1-ph;x.lineWidth=2;x.beginPath();x.arc(px,py,8+ph*40,0,7);x.stroke();x.globalAlpha=1;
+      const g=x.createRadialGradient(px,py,0,px,py,34);g.addColorStop(0,'rgba(244,114,182,.7)');g.addColorStop(1,'rgba(244,114,182,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,34,0,7);x.fill()})}
+    else if(mode===2){for(let i=0;i<4;i++){const cw=(W-50)/4,ox=10+i*(cw+10);x.fillStyle='rgba(255,255,255,.04)';x.fillRect(ox,14,cw,H-28);for(let k=0;k<6;k++){const h=(Math.sin(k*.9+i+t*.03)*.5+.6)*(H-70);x.fillStyle=i%2?'#f472b6':'#818cf8';x.globalAlpha=.75;x.fillRect(ox+10+k*(cw-20)/6,H-24-h,(cw-20)/6-6,h);x.globalAlpha=1}}}
+    else{const n=6,cs=Math.min((H-30)/n,(W-40)/n);for(let i=0;i<n;i++)for(let k=0;k<n;k++){const v=i===k?1:Math.abs(Math.sin(i*1.7+k*1.3))*.6;x.fillStyle=`rgba(34,211,238,${.08+v*.7})`;x.fillRect(W/2-cs*n/2+k*cs+2,15+i*cs+2,cs-4,cs-4)}}
+    requestAnimationFrame(f)})()}};
+}
+function walkViz(){
+ const F=6;let g='<svg viewBox="0 0 1000 300" id="vzW">';
+ g+=`<text x="10" y="18" font-size="11" fill="#8b95b0" font-family="ui-monospace,Consolas,monospace">TIME →</text>`;
+ for(let i=0;i<F;i++){const y=34+i*42,tr=260+i*110,te=90;g+=`<g class="wf" data-i="${i}"><text x="10" y="${y+21}" font-size="12" fill="#8b95b0" font-family="ui-monospace,Consolas,monospace">Fold ${i+1}</text>
+  <rect x="90" y="${y}" width="${tr-90}" height="28" rx="8" fill="rgba(129,140,248,.25)" stroke="#818cf8"/><text x="${90+(tr-90)/2}" y="${y+19}" text-anchor="middle" font-size="12" fill="#c7d2fe">train · fit scaler + tune</text>
+  <rect x="${tr+6}" y="${y}" width="${te}" height="28" rx="8" fill="rgba(244,114,182,.25)" stroke="#f472b6"/><text x="${tr+6+te/2}" y="${y+19}" text-anchor="middle" font-size="12" fill="#fbcfe8">test</text></g>`}
+ g+='</svg>';
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>Walk-forward validation</h4><small>how the models were tested</small></div><style>#vzW .wf{transition:opacity .4s}#vzW.play .wf{opacity:.18}#vzW.play .wf.on{opacity:1}</style>${g}
+   <div class="vz-ctl"><button class="vz-tab on" id="vzWP">▶ Play folds</button><span style="color:var(--mu);font-size:13px">Expanding window, rolling re-fit, no shuffling: every transform is fit on the training window only, so the test slice never leaks into training.</span></div></div>`,
+  init(){const sv=$('#vzW'),b=$('#vzWP');let tm=null;b.onclick=()=>{if(tm){clearInterval(tm);tm=null;sv.classList.remove('play');b.textContent='▶ Play folds';return}
+   let i=0;sv.classList.add('play');b.textContent='■ Stop';const step=()=>{if(!sv.isConnected){clearInterval(tm);return}$$('.wf',sv).forEach((e,k)=>e.classList.toggle('on',k===i));i=(i+1)%F};step();tm=setInterval(step,900)}}};
+}
+function ladderViz(){
+ const L=[['Baselines','Persistence (last return) · Linear / logistic regression','Reference point for every comparison.','#22d3ee'],
+  ['Machine learning','SVR / SVM · Random Forest / Gradient Boosting','SVM and linear models gave the most stable generalisation; SVM had the best hit-rate.','#818cf8'],
+  ['Neural net','Small MLP · 2–3 dense layers, dropout, early stopping','Competitive, but more sensitive to windowing and scaling.','#f472b6']];
+ return {html:`<div class="card pd-viz"><div class="vh"><h4>Model ladder</h4><small>qualitative results from the project page</small></div><div class="pd-2" style="grid-template-columns:repeat(3,1fr)">${L.map(([t,m,r,c],i)=>`<div style="--ac:${c};padding:20px;border-radius:16px;border:1px solid color-mix(in srgb,${c} 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,${c} 12%,transparent),transparent)" class="anim"><div style="font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:${c};text-transform:uppercase">0${i+1} · ${t}</div><div style="margin:10px 0 8px;font-weight:600">${m}</div><div style="color:var(--mu);font-size:13.5px">${r}</div></div>`).join('')}</div></div>`};
+}
+
+/* ----- project data (résumé + the candidate's own project pages) ----- */
+const PROJ={
+ 'mental-health':{t:'Mental Health Signal Detection',tag:'Python · PyTorch · Hugging Face',ac:'#f472b6',scene:'nlp',k:'Machine Learning',
+  sum:'A Transformer pipeline that reads Reddit support-community posts and flags their mental-health risk level (Low / Medium / High) to support moderation and research. It is built for triage assistance, not clinical decisions.',
+  stats:[['18,000+','Reddit posts'],['75.4%','Accuracy (approx.)'],['0.81','F1 · high-risk class'],['5-fold','Stratified CV']],
+  problem:'Risk signals in support communities are easy to miss at scale, and the High-risk class is rare. The goal was a classifier that stays reliable on that underrepresented class.',
+  data:['~18k posts from public Reddit support communities after filtering, de-duplication and quality checks','Labels from moderator signals, keywords and an emotion→risk mapping rubric','Usernames, IDs, links and PII patterns removed before modelling','High-risk posts underrepresented, handled with class-weighted loss'],
+  steps:['Collect, filter and de-duplicate posts; strip personal data','Clean text: lowercasing, URL/handle stripping, emoji handling, domain stopwords','Fine-tune DistilBERT with mean + max pooling and a multi-sample-dropout head','Train with AdamW, warm-up + cosine decay, LLRD and EMA checkpoints','Evaluate with stratified 5-fold CV, macro-F1, per-class F1 and calibration','Error analysis, then augmentation (synonym swap, back-translation)'],
+  viz:[ringsViz(),flowViz('vzA','Model architecture',[['Reddit\nposts','~18k posts after filtering, de-duplication and quality checks; usernames, links and PII removed.'],['Pre-\nprocessing','Lowercasing, URL/handle stripping, light normalisation, emoji handling and domain stopwords, plus synonym-swap and back-translation augmentation.'],['DistilBERT','Transformer encoder fine-tuned with AdamW, warm-up + cosine decay and layer-wise learning-rate decay (LLRD); EMA weights for evaluation.'],['Mean + max\npooling','Token embeddings pooled by concatenated mean and max, which beat using the [CLS] token alone.'],['Multi-sample\ndropout head','Dropout-regularised classifier with multi-sample dropout (+1–2 pts macro-F1 in ablation) and class-weighted cross-entropy.'],['Risk level','Low / Medium / High. Most confusion sits between Medium and High (ambiguous phrasing, sarcasm).']],true)],
+  ach:['Fine-tuned DistilBERT on 18,000+ Reddit posts to flag mental-health risk levels','Reached approx. 75.4% classification accuracy','Achieved an F1-score of 0.81 on the high-risk category','Largest lift over baselines on the High-risk class, with tight variance across folds','Multi-sample dropout added +1–2 pts macro-F1 in ablation','Calibration improved after temperature scaling'],
+  tech:['Python','PyTorch','Hugging Face Transformers','DistilBERT','NLP','Scikit-learn baselines','FastAPI (inference stub)','TensorBoard'],
+  lim:['Context dependency: earlier posts by the same author are missing','Indirect expressions of distress and domain slang are hard to read'],
+  next:['Multi-task learning with emotion detection','Active learning on the Medium/High boundary','Safety rails: abstention thresholds and escalation rules'],
+  links:[['pdf','Case study (PDF)','https://sakthivelvinayagam.github.io/docs/dissertation_case_study.pdf'],['gh','GitHub','https://github.com/SakthivelVinayagam/mental-health-signal-detection-nlp']]},
+ 'business-insights-360':{t:'Business Insights 360',tag:'Power BI · DAX · Power Query',ac:'#fbbf24',scene:'bi',k:'Business Intelligence',
+  sum:'A Power BI solution giving a 360° view of organisational performance across Finance, Sales, Marketing and Supply Chain: revenue, profitability, customer performance and forecast accuracy in one interactive report.',
+  stats:[['4','Business areas'],['6','Dashboard views'],['Star','Schema data model'],['DAX','Custom measures']],
+  problem:'Performance data was split by function, making it hard to see how sales, margins and forecasts affect each other. The aim was one connected model that every team reads from.',
+  data:['Fact tables: Sales and Forecast','Dimension tables: Customer, Product, Region and Date','Cleaned, shaped and enriched in Power Query','KPIs built as custom DAX measures with time intelligence'],
+  steps:['Model the data as a star schema','Clean, shape and enrich the tables in Power Query','Create KPIs as DAX measures: Net Sales, Gross Margin %, Net Profit %, Forecast Accuracy','Design six linked views with slicers, drill-downs and cross-filtering','Generate insights for each business area'],
+  viz:[starViz(),viewsViz()],
+  ach:['Built a 360° view across Finance, Sales, Marketing and Supply Chain','Designed a star-schema model with custom DAX measures and time intelligence','Six linked views, from a home hub to executive KPIs','Showed high-revenue customers contribute disproportionately to sales','Flagged declining profitability in some categories despite stable sales','Linked forecast inaccuracies to inventory risk in the supply chain'],
+  tech:['Microsoft Power BI','DAX','Power Query (M)','Star-schema modelling','Time intelligence','Drill-down & cross-filtering'],
+  lim:[],next:[],
+  links:[['dash','View dashboard','https://app.powerbi.com/view?r=eyJrIjoiNDEyNTI0Y2UtNTVhMC00ZWEyLTliMzQtMzllNjY3NmQ2N2ZjIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9'],['gh','GitHub','https://github.com/SakthivelVinayagam/powerbi-business-insights-360-dashboard']]},
+ 'weather-crime':{t:'Weather–Crime Trend Analysis',tag:'R · ggplot2 · Plotly · Leaflet',ac:'#22d3ee',scene:'geo',k:'R & Geo',
+  sum:'An exploratory study of crime in Colchester, UK: seasonal and temporal patterns, crime hotspots, and whether weather is associated with changes in crime, presented as an interactive report.',
+  stats:[['16k+','Crime records'],['4','Analysis lenses'],['STL','Seasonal decomposition'],['Spearman','Correlation + lag checks']],
+  problem:'Do crime levels in Colchester follow seasons or weather, and where do they concentrate? The study is deliberately exploratory: correlation, not causation.',
+  data:['~16k UK Police open-data crime records (location, month, crime type)','Local daily temperature, precipitation and wind, aggregated to monthly','De-duplicated, geo-filtered to Colchester, aligned by date and area','Features: monthly totals per crime type, seasonal flags, weather summaries'],
+  steps:['Ingest monthly crime reports and daily weather; align by date and area','Explore the data in R','Temporal analysis: monthly series, STL decomposition, rolling means','Spatial analysis: choropleths and hotspot maps with Leaflet','Interactive visuals with Plotly tooltips and filters','Light statistics: Spearman correlations and lag checks'],
+  viz:[seasonViz(),methodsViz()],
+  ach:['Combined ~16k crime records with local weather for Colchester','Found clear seasonality: anti-social behaviour higher in warmer months','Showed weather has weak-to-moderate associations with some crime types','Showed hotspots persist spatially, with month-to-month intensity shifts','Published an interactive RMarkdown report that stakeholders used to explore hypotheses'],
+  tech:['R','tidyverse','ggplot2','Plotly','Leaflet','RMarkdown','Time-series analysis','Spatial analysis'],
+  lim:['Reported incidents only (reporting bias)','Monthly weather aggregation hides short-term effects','Correlation is not causation; geocoding precision varies'],
+  next:['Daily-level modelling with lag structures','Add mobility and events data','Shiny / Quarto dashboard'],
+  links:[['html','Analysis (HTML)','https://sakthivelvinayagam.github.io/docs/weather_crime_report.html'],['gh','GitHub','https://github.com/SakthivelVinayagam/weather-crime-trends-colchester']]},
+ 'stock-prediction':{t:'Stock Market Return Prediction',tag:'Python · Scikit-learn · Keras',ac:'#818cf8',scene:'stk',k:'Machine Learning',
+  sum:'Forecasting short-horizon stock returns from technical indicators, tested with leak-free walk-forward validation and turned into a simple long/flat strategy to judge risk-adjusted performance.',
+  stats:[['1–5 day','Forecast horizon'],['3','Model families'],['Walk-forward','Validation'],['Long/flat','Strategy test']],
+  problem:'Return prediction is noisy and easy to overfit. The goal was an honest evaluation: realistic validation, simple baselines, and a check of whether predictions still help after trading costs.',
+  data:['Daily OHLCV bars for liquid equities / ETFs','Targets: next-period log return (regression) and its sign (classification)','Features: SMA/EMA, RSI, MACD, ATR, rolling volatility, momentum, volume spikes, price gaps','Forward-fill, winsorisation and per-window scaling'],
+  steps:['Load daily OHLCV data','Engineer technical indicators','Train on expanding windows with rolling re-fit and no shuffling','Tune hyperparameters inside each window','Score regression and classification metrics on walk-forward test slices','Turn predictions into a long/flat strategy and compare with buy-and-hold'],
+  viz:[walkViz(),ladderViz()],
+  ach:['Built a leak-free walk-forward pipeline with per-window scaling and tuning','SVM and linear models gave the most stable generalisation; SVM had the best hit-rate','Consistent MSE gains over the linear baseline','Long/flat strategy improved Sharpe over buy-and-hold with lower drawdowns, after modest cost assumptions'],
+  tech:['Python','pandas','NumPy','Scikit-learn','TensorFlow / Keras','matplotlib','Feature engineering','Time-series CV'],
+  lim:['Sensitive to transaction costs, slippage and borrow constraints','Predictability depends on market regime','Price-based indicators only (no fundamentals or news)'],
+  next:['Add fundamentals and news sentiment','Try XGBoost / LightGBM','Purged, embargoed temporal CV and calibrated thresholds'],
+  links:[['pdf','Case study (PDF)','https://sakthivelvinayagam.github.io/docs/stock_prediction_report.pdf'],['gh','GitHub','https://github.com/SakthivelVinayagam/stock-return-prediction-ml']]}
+};
+const ORDER=Object.keys(PROJ);
+
+function render(slug){const p=PROJ[slug],i=ORDER.indexOf(slug),prev=ORDER[(i+ORDER.length-1)%ORDER.length],next=ORDER[(i+1)%ORDER.length];
+ const list=a=>`<ul class="pd-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;let d=0;const an=()=>`class="anim" style="animation-delay:${(d+=.08).toFixed(2)}s"`;
+ return `<div class="wrap">
+ <div class="pd-top anim"><a class="pd-back" href="#projects">${svgI('back')}Back to projects</a><div class="pd-crumb">Projects / <b>${p.k}</b></div></div>
+ <div class="card pd-hero anim"><div class="ts-stars"></div><canvas aria-hidden="true"></canvas>
+  <div class="pd-head"><div><div class="tag">${p.tag}</div><h1>${p.t}</h1><p>${p.sum}</p><div class="pj-links">${p.links.map(l=>ext(...l)).join('')}</div></div>
+  <div class="pd-stats">${p.stats.map(s=>`<div class="pd-stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></div>
+ <div class="pd-sec" ${an()}><h3>Overview</h3><div class="pd-2"><div class="card pd-box"><h4>The problem</h4><p>${p.problem}</p></div><div class="card pd-box"><h4>The data</h4>${list(p.data)}</div></div></div>
+ <div class="pd-sec" ${an()}><h3>Approach</h3><div class="card pd-box"><ol class="pd-steps">${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></div>
+ <div class="pd-sec" ${an()}><h3>Visualisations</h3><div style="display:grid;gap:20px">${p.viz.map(v=>v.html).join('')}</div></div>
+ <div class="pd-sec" ${an()}><h3>Key achievements</h3><div class="pd-ach">${p.ach.map(a=>`<div class="card"><span class="ic">${svgI('check')}</span><span>${a}</span></div>`).join('')}</div></div>
+ <div class="pd-sec" ${an()}><h3>Technologies</h3><div class="pd-tech">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div></div>
+ ${p.lim.length?`<div class="pd-sec" ${an()}><h3>Limitations &amp; next steps</h3><div class="pd-2"><div class="card pd-box"><h4>Limitations</h4>${list(p.lim)}</div><div class="card pd-box"><h4>Next steps</h4>${list(p.next)}</div></div></div>`:''}
+ <div class="pd-foot"><a class="pd-back" href="#projects">${svgI('back')}Back to projects</a>
+  <div class="pd-next"><a href="#project/${prev}"><small>← Previous</small><b>${PROJ[prev].t}</b></a><a href="#project/${next}"><small>Next →</small><b>${PROJ[next].t}</b></a></div></div>
+ </div>`}
+
+const PD=$('#pd'),TITLE=document.title;let cur=null,lastY=null;
+function open(slug){const p=PROJ[slug];if(!p){location.hash='#projects';return}
+ if(!cur)lastY=scrollY;cur=slug;document.body.classList.add('pd-on');PD.style.setProperty('--ac',p.ac);PD.innerHTML=render(slug);
+ window.scrollTo({top:0,behavior:'instant'});
+ const st=PD.querySelector('.ts-stars');for(let i=0;i<60;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;opacity:${.2+Math.random()*.6}`;st.appendChild(e)}
+ window.attachScene&&attachScene(PD.querySelector('.pd-hero canvas'),p.scene);
+ p.viz.forEach(v=>v.init&&v.init());document.title=p.t+' — Sakthivel Vinayagam';dispatchEvent(new Event('scroll'));
+}
+function close(){if(!cur)return false;cur=null;document.body.classList.remove('pd-on');PD.innerHTML='';document.title=TITLE;return true}
+function route(){const m=location.hash.match(/^#project\/([\w-]+)$/);
+ if(m){open(m[1]);return}
+ if(close()){setTimeout(()=>dispatchEvent(new Event('scroll')),50);const tgt=location.hash.length>1&&document.querySelector(location.hash);
+  if(location.hash==='#projects'&&lastY!=null)window.scrollTo({top:lastY,behavior:'instant'});else if(tgt)tgt.scrollIntoView({behavior:'instant'})}}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)location.hash='#projects'});
+route();
 })();
 
 /* ---------- project filter ---------- */
@@ -549,6 +846,7 @@ $$('.pj').forEach(p=>p.addEventListener('pointermove',e=>{const r=p.getBoundingC
 /* ---------- nav / progress / glow ---------- */
 const secs=$$('section,header'),links=$$('nav a');
 addEventListener('scroll',()=>{
+ if(document.body.classList.contains('pd-on')){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#projects'));return}
  const h=document.documentElement;$('#bar').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
  let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
